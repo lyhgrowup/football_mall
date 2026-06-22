@@ -8,6 +8,9 @@
       </navigator>
     </swiper-item>
   </swiper>
+<view class="seckill-entry">
+  <navigator url="/pages/seckill/seckill">限时秒杀 · 限量抢购 ></navigator>
+</view>
 <view class="a-section a-topic" wx:if="{{channel.length > 0}}">
   <view class="m-menu">
     <navigator  class="item" url="{{item.url}}" wx:for="{{channel}}" wx:key="id">
@@ -21,7 +24,7 @@
   <view class="a-section a-brand">
     <view class="h">
       <navigator url="../brand/brand">
-        <text class="txt">品牌制造商直供</text>
+        <text class="txt">球迷精选品牌</text>
       </navigator>
     </view>
     <view class="b">

@@ -417,11 +417,11 @@ VALUES ('1025001', 'Kenneth Cole制造商', 'http://yanxuan.nosdn.127.net/236322
         'http://yanxuan.nosdn.127.net/63a1df6f5d26faadffa33bac2d51ddc4.jpg', '7', '1', '349.00',
         'http://yanxuan.nosdn.127.net/236322546c6860e1662ab147d6b0ba2f.jpg', '0', '', '10');
 INSERT INTO `mall_brand`
-VALUES ('1026000', 'CK制造商', 'http://yanxuan.nosdn.127.net/658f09b7ec522d31742b47b914d64338.png',
+VALUES ('1026000', 'CK制造商', 'http://yanxuan.nosdn.127.net/6dcadb0791b33aa9fd00380b44fa6645.png',
         '严选寻访Calvin Klein品牌的制造商，\n深入世界领带第一生产地，设计与品质并重，\n致力于给消费者带来优质典雅的服饰用品。',
-        'http://yanxuan.nosdn.127.net/fb139c9f11a10deb41beeb42aaad488e.png', '1', '1', '39.00',
-        'http://yanxuan.nosdn.127.net/658f09b7ec522d31742b47b914d64338.png', '1',
-        'http://yanxuan.nosdn.127.net/76638fb8e6990aadf837ce761c3b7399.jpg', '1');
+        'http://yanxuan.nosdn.127.net/6dcadb0791b33aa9fd00380b44fa6645.png', '1', '1', '39.00',
+        'http://yanxuan.nosdn.127.net/6dcadb0791b33aa9fd00380b44fa6645.png', '1',
+        'http://yanxuan.nosdn.127.net/6dcadb0791b33aa9fd00380b44fa6645.png', '1');
 INSERT INTO `mall_brand`
 VALUES ('1026001', 'Under Armour制造商', 'http://yanxuan.nosdn.127.net/4e93ea29b1d06fabfd24ba68a9b20a34.jpg',
         '严选为甄选优质好袜，走访东北、新疆等产袜基地，\n最终选定Under Armour品牌的合作制造商，\n从原料、工艺、品质多维度筛选监制，保证好品质。',
@@ -974,19 +974,19 @@ CREATE TABLE `mall_channel`
 -- ----------------------------
 INSERT INTO `mall_channel`
 VALUES (1, '居家', '/pages/category/category?id=1005000',
-        'https://platform-wxmall.oss-cn-beijing.aliyuncs.com/upload/20180727/1508205806587c.png', 1);
+        'http://yanxuan.nosdn.127.net/1541445967645114dd75f6b0edc4762d.png', 1);
 INSERT INTO `mall_channel`
 VALUES (2, '餐厨', '/pages/category/category?id=1005001',
-        'https://platform-wxmall.oss-cn-beijing.aliyuncs.com/upload/20180727/1509505811a78d.png', 2);
+        'http://yanxuan.nosdn.127.net/5fd51e29b9459dae7df8040c8219f241.png', 2);
 INSERT INTO `mall_channel`
 VALUES (3, '配件', '/pages/category/category?id=1008000',
-        'https://platform-wxmall.oss-cn-beijing.aliyuncs.com/upload/20180727/1512165188bbba.png', 3);
+        'http://yanxuan.nosdn.127.net/335334d0deaff6dc3376334822ab3a2f.png', 3);
 INSERT INTO `mall_channel`
 VALUES (4, '服装', '/pages/category/category?id=1005002',
-        'https://platform-wxmall.oss-cn-beijing.aliyuncs.com/upload/20180727/151537891573ed.png', 4);
+        'http://yanxuan.nosdn.127.net/0d72832e37e7e3ea391b519abbbc95a3.png', 4);
 INSERT INTO `mall_channel`
 VALUES (5, '志趣', '/pages/category/category?id=1019000',
-        'https://platform-wxmall.oss-cn-beijing.aliyuncs.com/upload/20180727/151514826f7581.png', 5);
+        'http://yanxuan.nosdn.127.net/8ca3ce091504f8aa1fba3fdbb7a6e351.png', 5);
 
 -- ----------------------------
 -- Table structure for `mall_collect`

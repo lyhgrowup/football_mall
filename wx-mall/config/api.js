@@ -1,6 +1,8 @@
-const API_BASE_URL = 'https://fly2you.cn/platform-framework/api/';
-// const API_BASE_URL = 'http://localhost:8080/platform-framework/api/';
+// 本地联调：后端由 IDEA 的 tomcat7:run 启动。
+const API_BASE_URL = 'http://localhost:8080/platform-framework/api/';
 module.exports = {
+    SeckillList: API_BASE_URL + 'seckill/list',
+    SeckillSubmit: API_BASE_URL + 'seckill/submit',
     IndexUrlNewGoods: API_BASE_URL + 'index/newGoods', //新品首发
     IndexUrlHotGoods: API_BASE_URL + 'index/hotGoods', //热卖商品
     IndexUrlTopic: API_BASE_URL + 'index/topic', //专题精选
@@ -70,6 +72,8 @@ module.exports = {
     SmsCode: API_BASE_URL + 'user/smscode', //发送短信
     BindMobile: API_BASE_URL + 'user/bindMobile', //绑定手机
     Login: API_BASE_URL + 'auth/login', //账号登录
+    LoginSmsCode: API_BASE_URL + 'auth/login/sms-code', //登录验证码
+    LoginBySms: API_BASE_URL + 'auth/login/sms', //短信验证码登录
     Code: API_BASE_URL + 'auth/', //静默登录
     Register: API_BASE_URL + 'auth/register', //注册
     CouponList: API_BASE_URL + 'coupon/list', // 优惠券列表

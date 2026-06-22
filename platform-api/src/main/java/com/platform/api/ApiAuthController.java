@@ -12,9 +12,11 @@ import com.alipay.api.response.AlipaySystemOauthTokenResponse;
 import com.alipay.api.response.AlipayUserInfoShareResponse;
 import com.platform.annotation.IgnoreAuth;
 import com.platform.entity.FullUserInfo;
+import com.platform.entity.SysSmsLogEntity;
 import com.platform.entity.UserInfo;
 import com.platform.entity.UserVo;
 import com.platform.service.ApiUserService;
+import com.platform.service.SysSmsLogService;
 import com.platform.service.TokenService;
 import com.platform.service.WeixinMaService;
 import com.platform.util.ApiBaseAction;
@@ -35,6 +37,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * API登录授权
@@ -55,6 +58,26 @@ public class ApiAuthController extends ApiBaseAction {
     private TokenService tokenService;
     @Autowired
     private WeixinMaService weixinMaService;
+    @Autowired
+    private SysSmsLogService smsLogService;
+
+    private static final long SMS_CODE_EXPIRE_MILLIS = 5 * 60 * 1000L;
+    private static final long SMS_CODE_RESEND_MILLIS = 60 * 1000L;
+    private static final Map<String, LoginSmsCode> LOGIN_SMS_CODES = new ConcurrentHashMap<>();
+
+    private static class LoginSmsCode {
+        private final String code;
+        private final long createdAt;
+
+        private LoginSmsCode(String code) {
+            this.code = code;
+            this.createdAt = System.currentTimeMillis();
+        }
+    }
+
+    private boolean isSmsLoginTestMode() {
+        return Boolean.parseBoolean(ResourceUtil.getConfigByName("sms.login.testMode"));
+    }
 
     /**
      * 登录
@@ -73,6 +96,71 @@ public class ApiAuthController extends ApiBaseAction {
         Map<String, Object> map = tokenService.createToken(userId);
 
         return R.ok(map);
+    }
+
+    @IgnoreAuth
+    @PostMapping("login/sms-code")
+    @ApiOperation(value = "发送登录短信验证码")
+    public R sendLoginSmsCode(String mobile) {
+        if (mobile == null || !mobile.matches("^1\\d{10}$")) {
+            return R.error("请输入正确的手机号");
+        }
+        LoginSmsCode previous = LOGIN_SMS_CODES.get(mobile);
+        if (previous != null && System.currentTimeMillis() - previous.createdAt < SMS_CODE_RESEND_MILLIS) {
+            return R.error("验证码已发送，请稍后再试");
+        }
+        String code = isSmsLoginTestMode() ? "123456" : CharUtil.getRandomNum(6);
+        if (isSmsLoginTestMode()) {
+            LOGIN_SMS_CODES.put(mobile, new LoginSmsCode(code));
+            return R.ok("测试验证码已就绪");
+        }
+        SysSmsLogEntity smsLog = new SysSmsLogEntity();
+        smsLog.setMobile(mobile);
+        smsLog.setTemplateId(23);
+        smsLog.setCode(code);
+        SysSmsLogEntity result = smsLogService.sendSms(smsLog);
+        if (result.getSendStatus() == null || result.getSendStatus() != 0) {
+            return R.error("验证码发送失败，请稍后重试");
+        }
+        LOGIN_SMS_CODES.put(mobile, new LoginSmsCode(code));
+        return R.ok("验证码已发送");
+    }
+
+    @IgnoreAuth
+    @PostMapping("login/sms")
+    @ApiOperation(value = "短信验证码登录")
+    public R loginBySms(String mobile, String code) {
+        if (mobile == null || !mobile.matches("^1\\d{10}$") || code == null || !code.matches("^\\d{6}$")) {
+            return R.error("手机号或验证码格式错误");
+        }
+        LoginSmsCode savedCode = LOGIN_SMS_CODES.get(mobile);
+        if (savedCode == null || System.currentTimeMillis() - savedCode.createdAt > SMS_CODE_EXPIRE_MILLIS) {
+            LOGIN_SMS_CODES.remove(mobile);
+            return R.error("验证码已过期，请重新获取");
+        }
+        if (!savedCode.code.equals(code)) {
+            return R.error("验证码错误");
+        }
+        LOGIN_SMS_CODES.remove(mobile);
+        Date now = new Date();
+        UserVo userVo = userService.queryByMobile(mobile);
+        if (userVo == null) {
+            userVo = new UserVo();
+            userVo.setMobile(mobile);
+            userVo.setUsername("球迷" + CharUtil.getRandomString(8));
+            userVo.setNickname(mobile);
+            userVo.setPassword(CharUtil.getRandomString(24));
+            userVo.setRegisterTime(now);
+            userVo.setRegisterIp(getClientIp());
+            userVo.setLastLoginIp(getClientIp());
+            userVo.setLastLoginTime(now);
+            userService.save(userVo);
+        } else {
+            userVo.setLastLoginIp(getClientIp());
+            userVo.setLastLoginTime(now);
+            userService.update(userVo);
+        }
+        return R.ok(tokenService.createToken(userVo.getUserId()));
     }
 
     /**

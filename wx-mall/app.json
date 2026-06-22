@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/seckill/seckill",
     "pages/catalog/catalog",
     "pages/newGoods/newGoods",
     "pages/hotGoods/hotGoods",
@@ -41,7 +42,7 @@
   "window": {
     "backgroundTextStyle": "dark",
     "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "仿网易严选",
+    "navigationBarTitleText": "足球周边商城",
     "navigationBarTextStyle": "black",
     "enablePullDownRefresh": true
   },

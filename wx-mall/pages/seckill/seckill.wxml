@@ -1,0 +1,17 @@
+<view class="page">
+  <swiper class="hero" indicator-dots="true" autoplay="true" interval="3500" circular="true">
+    <swiper-item>
+      <image src="../../static/images/seckill-manchester.png" mode="aspectFill" />
+      <view class="hero-copy"><text>红魔主场 · 限时秒杀</text><text>热血开抢，库存有限</text></view>
+    </swiper-item>
+    <swiper-item>
+      <image src="../../static/images/seckill-madrid.png" mode="aspectFill" />
+      <view class="hero-copy light"><text>白衣传奇 · 限时秒杀</text><text>冠军之夜，先到先得</text></view>
+    </swiper-item>
+  </swiper>
+  <view wx:if="{{activities.length === 0}}" class="empty">当前暂无进行中的秒杀活动</view>
+  <view wx:for="{{activities}}" wx:key="id" class="card">
+    <image src="{{item.listPicUrl}}" mode="aspectFill" />
+    <view class="info"><text class="name">{{item.title}}</text><text class="stock">剩余 {{item.stock}} 件</text><text class="price">￥{{item.seckillPrice}}</text><button data-id="{{item.id}}" bindtap="purchase">立即抢购</button></view>
+  </view>
+</view>

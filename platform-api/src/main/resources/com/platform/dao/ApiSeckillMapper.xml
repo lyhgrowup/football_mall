@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.platform.dao.ApiSeckillMapper">
+  <resultMap id="activityMap" type="com.platform.entity.SeckillActivityVo">
+    <id property="id" column="id"/><result property="goodsId" column="goods_id"/>
+    <result property="title" column="title"/><result property="seckillPrice" column="seckill_price"/>
+    <result property="stock" column="stock"/><result property="startTime" column="start_time"/>
+    <result property="endTime" column="end_time"/><result property="goodsName" column="goods_name"/>
+    <result property="listPicUrl" column="list_pic_url"/>
+  </resultMap>
+  <sql id="activityColumns">a.id,a.goods_id,a.title,a.seckill_price,a.stock,a.start_time,a.end_time,g.name goods_name,g.list_pic_url</sql>
+  <select id="queryActiveList" resultMap="activityMap">SELECT <include refid="activityColumns"/> FROM mall_seckill_activity a JOIN mall_goods g ON g.id=a.goods_id WHERE a.status=1 AND a.start_time &lt;= NOW() AND a.end_time &gt; NOW() ORDER BY a.id DESC</select>
+  <select id="queryActiveObject" resultMap="activityMap">SELECT <include refid="activityColumns"/> FROM mall_seckill_activity a JOIN mall_goods g ON g.id=a.goods_id WHERE a.id=#{id} AND a.status=1 AND a.start_time &lt;= NOW() AND a.end_time &gt; NOW()</select>
+  <update id="deductStock">UPDATE mall_seckill_activity SET stock=stock-1 WHERE id=#{id} AND stock &gt; 0 AND status=1 AND start_time &lt;= NOW() AND end_time &gt; NOW()</update>
+  <select id="hasPurchased" resultType="int">SELECT COUNT(1) FROM mall_seckill_order WHERE activity_id=#{activityId} AND user_id=#{userId}</select>
+  <insert id="createOrder">INSERT INTO mall_seckill_order(activity_id,user_id,goods_id,seckill_price,status,add_time) VALUES(#{activityId},#{userId},#{goodsId},#{price},0,NOW())</insert>
+</mapper>

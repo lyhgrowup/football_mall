@@ -5,6 +5,7 @@
     <text class="userinfo-nickname">{{ userInfo.nickname }}</text>
     <text class="level">{{userInfo.userName}}</text>
   </button>
+  <navigator class="account-login" url="/pages/auth/login/login">手机号登录　›</navigator>
   <view style="height:20rpx;background: #eee;width:100%;"></view>
   <view class="my-item" style='background:none;display:flex;flex-direction:column;height:auto;'></view>
 

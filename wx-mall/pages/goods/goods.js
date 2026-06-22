@@ -21,9 +21,9 @@ Page({
     number: 1,
     checkedSpecText: '请选择规格数量',
     openAttr: false,
-    noCollectImage: "/static/images/icon_collect.png",
-    hasCollectImage: "/static/images/icon_collect_checked.png",
-    collectBackImage: "/static/images/icon_collect.png"
+    noCollectImage: "/static/images/football-trophy.png",
+    hasCollectImage: "/static/images/football-football.png",
+    collectBackImage: "/static/images/football-trophy.png"
   },
   getGoodsInfo: function () {
     let that = this;
@@ -229,7 +229,7 @@ Page({
     if (this.data.openAttr == false) {
       this.setData({
         openAttr: !this.data.openAttr,
-        collectBackImage: "/static/images/detail_back.png"
+        collectBackImage: "/static/images/football-whistle.png"
       });
     }
   },
@@ -291,7 +291,7 @@ Page({
       //打开规格选择窗口
       this.setData({
         openAttr: !this.data.openAttr,
-        collectBackImage: "/static/images/detail_back.png"
+        collectBackImage: "/static/images/football-whistle.png"
       });
     } else {
 
@@ -346,7 +346,7 @@ Page({
       //打开规格选择窗口
       this.setData({
         openAttr: !this.data.openAttr,
-        collectBackImage: "/static/images/detail_back.png"
+        collectBackImage: "/static/images/football-whistle.png"
       });
     } else {
 

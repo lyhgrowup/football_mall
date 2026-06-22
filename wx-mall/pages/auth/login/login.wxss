@@ -87,3 +87,16 @@
     font-size: 28rpx;
     color: #999;
 }
+
+.form-item .send-code{
+    position: absolute;
+    right: 0;
+    top: 16rpx;
+    height: 64rpx;
+    line-height: 64rpx;
+    padding: 0 16rpx;
+    color: #fff;
+    font-size: 24rpx;
+    background: #0b6b3a;
+    border-radius: 32rpx;
+}

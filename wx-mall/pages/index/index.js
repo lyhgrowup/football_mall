@@ -20,13 +20,13 @@ Page({
             menus: ['shareAppMessage', 'shareTimeline'] 
           }) 
         return {
-            title: 'NideShop',
-            desc: '仿网易严选微信小程序商城',
+            title: '足球周边商城',
+            desc: '为热爱而战的足球装备商城',
             path: '/pages/index/index'
         }
     },onShareTimeline: function () {//用户点击右上角分享朋友圈 
         return { 
-          title: 'NideShop', 
+          title: '足球周边商城', 
           query: "id=110101&name=heyzqt", 
           imageUrl: '/static/images/logo.png' 
         } 
