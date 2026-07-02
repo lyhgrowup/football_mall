@@ -1,0 +1,71 @@
+<view class="standings-page">
+  <view class="hero">
+    <view>
+      <view class="hero-sub">LIVE STANDINGS</view>
+      <view class="hero-title">真实实时积分榜</view>
+      <view class="hero-desc">数据由后端实时请求 API-FOOTBALL</view>
+    </view>
+    <view class="live-badge">LIVE</view>
+  </view>
+
+  <scroll-view class="league-tabs" scroll-x="true">
+    <view
+      class="league-tab {{activeIndex == index ? 'active' : ''}}"
+      wx:for="{{leagues}}"
+      wx:key="name"
+      data-index="{{index}}"
+      bindtap="chooseLeague"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <view class="info-card">
+    <view class="league-name">{{leagueName || leagues[activeIndex].name}}</view>
+    <view class="league-meta">赛季 {{season || leagues[activeIndex].season}} · {{country || '实时数据'}}</view>
+    <view class="update-time">最后更新：{{updatedAtText || '等待刷新'}} · {{source || 'API-FOOTBALL'}}</view>
+  </view>
+
+  <navigator class="bracket-entry" url="/pages/bracket/bracket">
+    <view>
+      <view class="bracket-entry-title">世界杯淘汰赛树状图</view>
+      <view class="bracket-entry-desc">16 强、8 强、半决赛、决赛一屏看</view>
+    </view>
+    <view class="bracket-entry-btn">查看 ›</view>
+  </navigator>
+
+  <view wx:if="{{errorMessage}}" class="error-card">
+    <view class="error-title">还没拿到真实数据</view>
+    <view class="error-desc">{{errorMessage}}</view>
+    <view class="error-tip">确认后端已重启，并在 platform.properties 填入 football.api.key。</view>
+  </view>
+
+  <view wx:elif="{{tableRows.length == 0}}" class="empty-card">
+    <view class="empty-ball">⚽</view>
+    <view>{{loading ? '正在刷新实时积分...' : '暂无积分数据'}}</view>
+  </view>
+
+  <view wx:else class="table-card">
+    <view class="table-head">
+      <text class="rank">#</text>
+      <text class="team">球队</text>
+      <text class="num">赛</text>
+      <text class="num">胜</text>
+      <text class="num">平</text>
+      <text class="num">负</text>
+      <text class="num">净</text>
+      <text class="pts">分</text>
+    </view>
+    <view class="table-row" wx:for="{{tableRows}}" wx:key="teamName">
+      <text class="rank">{{item.rank}}</text>
+      <view class="team">
+        <image wx:if="{{item.teamLogo}}" class="team-logo" src="{{item.teamLogo}}" mode="aspectFit"></image>
+        <text class="team-name">{{item.teamName}}</text>
+      </view>
+      <text class="num">{{item.played}}</text>
+      <text class="num">{{item.win}}</text>
+      <text class="num">{{item.draw}}</text>
+      <text class="num">{{item.lose}}</text>
+      <text class="num">{{item.goalsDiff}}</text>
+      <text class="pts">{{item.points}}</text>
+    </view>
+  </view>
+</view>

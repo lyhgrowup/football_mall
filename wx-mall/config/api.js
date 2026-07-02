@@ -3,6 +3,9 @@ const API_BASE_URL = 'http://localhost:8080/platform-framework/api/';
 module.exports = {
     SeckillList: API_BASE_URL + 'seckill/list',
     SeckillSubmit: API_BASE_URL + 'seckill/submit',
+    TeamWorldCup: API_BASE_URL + 'team/world-cup',
+    TeamStandings: API_BASE_URL + 'team/standings',
+    TeamKnockout: API_BASE_URL + 'team/knockout',
     IndexUrlNewGoods: API_BASE_URL + 'index/newGoods', //新品首发
     IndexUrlHotGoods: API_BASE_URL + 'index/hotGoods', //热卖商品
     IndexUrlTopic: API_BASE_URL + 'index/topic', //专题精选

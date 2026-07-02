@@ -8,6 +8,20 @@
       </navigator>
     </swiper-item>
   </swiper>
+  <navigator class="world-cup-team-entry" url="/pages/team/team">
+    <view class="team-entry-left">
+      <view class="team-entry-title">世界杯主队专区</view>
+      <view class="team-entry-desc">选择你的主队，看看助威装备</view>
+    </view>
+    <view class="team-entry-btn">去选择 ›</view>
+  </navigator>
+  <navigator class="live-standings-entry" url="/pages/standings/standings">
+    <view>
+      <view class="live-standings-title">真实实时积分榜</view>
+      <view class="live-standings-desc">英超 / 欧冠 / 西甲 / 世界杯，后端实时拉取</view>
+    </view>
+    <view class="live-standings-btn">LIVE ›</view>
+  </navigator>
 <view class="seckill-entry">
   <navigator url="/pages/seckill/seckill">限时秒杀 · 限量抢购 ></navigator>
 </view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "世界杯进程树",
+  "navigationBarBackgroundColor": "#0f7a3a",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true
+}

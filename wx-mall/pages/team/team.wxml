@@ -1,0 +1,60 @@
+<view class="team-page">
+  <view class="hero">
+    <view class="hero-copy">
+      <view class="hero-sub">WORLD CUP FAN ZONE</view>
+      <view class="hero-title">选择你的世界杯主队</view>
+      <view class="hero-desc">卡通队徽 · 主队装备 · 助威周边</view>
+    </view>
+    <view class="hero-crest" style="background: linear-gradient(135deg, {{currentTeamInfo.primaryColor}}, {{currentTeamInfo.secondaryColor}});">
+      <view class="hero-stars">{{currentTeamInfo.stars}}</view>
+      <view class="hero-ball">⚽</view>
+      <view class="hero-code">{{currentTeamInfo.shortName}}</view>
+    </view>
+  </view>
+
+  <view class="source-line">数据来源：{{dataSource}}</view>
+
+  <view class="section-title">热门国家队</view>
+  <view class="team-grid">
+    <view
+      class="team-card {{currentTeam == item.name ? 'active' : ''}}"
+      wx:for="{{teams}}"
+      wx:key="name"
+      data-team="{{item.name}}"
+      bindtap="chooseTeam"
+    >
+      <view class="crest {{item.pattern}}" style="background: linear-gradient(135deg, {{item.primaryColor}} 0%, {{item.primaryColor}} 48%, {{item.secondaryColor}} 49%, {{item.secondaryColor}} 100%); border-color: {{item.accentColor}};">
+        <view class="crest-stars">{{item.stars}}</view>
+        <view class="crest-ball">⚽</view>
+        <view class="crest-code" style="color: {{item.accentColor}};">{{item.shortName}}</view>
+      </view>
+      <view class="team-info">
+        <view class="team-name">{{item.name}}</view>
+        <view class="team-slogan">{{item.slogan}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="goods-panel">
+    <view class="panel-head">
+      <view>
+        <view class="panel-title">{{currentTeam}}助威装备</view>
+        <view class="panel-desc">球衣、围巾、纪念周边先安排上</view>
+      </view>
+      <view class="panel-badge">世界杯</view>
+    </view>
+
+    <view class="goods-list">
+      <view class="goods-item" wx:for="{{currentGoods}}" wx:key="name">
+        <view class="goods-thumb">
+          <view class="mini-shirt" style="background: {{currentTeamInfo.primaryColor}};"></view>
+        </view>
+        <view class="goods-info">
+          <view class="goods-name">{{item.name}}</view>
+          <view class="goods-tag">{{item.tag}} · {{item.desc}}</view>
+        </view>
+        <view class="goods-price">{{item.price}}</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,58 @@
+<view class="bracket-page">
+  <view class="hero">
+    <view>
+      <view class="hero-sub">WORLD CUP ROADMAP</view>
+      <view class="hero-title">{{title}}</view>
+      <view class="hero-desc">打到哪一阶段，就显示到哪一阶段</view>
+    </view>
+    <view class="cup">🏆</view>
+  </view>
+
+  <view class="meta-card">
+    <view>数据来源：{{source || 'API-FOOTBALL'}}</view>
+    <view>最后更新：{{updatedAtText || '等待刷新'}}</view>
+  </view>
+
+  <view wx:if="{{errorMessage}}" class="error-card">
+    <view class="error-title">还没拿到 2022 真实赛程</view>
+    <view class="error-desc">{{errorMessage}}</view>
+  </view>
+
+  <view wx:elif="{{rounds.length == 0}}" class="empty-card">
+    <view class="empty-ball">⚽</view>
+    <view>{{loading ? '正在加载淘汰赛树...' : '暂无淘汰赛数据'}}</view>
+  </view>
+
+  <view wx:else class="vertical-bracket">
+    <view class="round-section round-{{index}}" wx:for="{{rounds}}" wx:for-index="index" wx:key="title">
+      <view class="round-head" data-index="{{index}}" bindtap="toggleRound">
+        <view class="round-dot">{{index + 1}}</view>
+        <view class="round-title">
+          <view>
+            <view class="round-name">{{item.title}}</view>
+            <view class="round-count">{{item.matches.length}} 场比赛</view>
+          </view>
+          <view class="round-toggle">{{item.expanded ? '收起 ▲' : '展开 ▼'}}</view>
+        </view>
+      </view>
+      <view class="round-matches" wx:if="{{item.expanded}}">
+        <view class="match-node" wx:for="{{item.matches}}" wx:for-item="match" wx:key="date">
+          <view class="match-card">
+            <view class="match-main">
+              <view class="team-line {{match.homeWinner ? 'winner' : ''}}">
+                <image wx:if="{{match.homeLogo}}" class="team-logo" src="{{match.homeLogo}}" mode="aspectFit"></image>
+                <text class="team-name">{{match.homeName}}</text>
+              </view>
+              <view class="score-line">{{match.scoreText}}</view>
+              <view class="team-line {{match.awayWinner ? 'winner' : ''}}">
+                <image wx:if="{{match.awayLogo}}" class="team-logo" src="{{match.awayLogo}}" mode="aspectFit"></image>
+                <text class="team-name">{{match.awayName}}</text>
+              </view>
+            </view>
+            <view wx:if="{{match.winnerName}}" class="winner-text">晋级：{{match.winnerName}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

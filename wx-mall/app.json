@@ -1,6 +1,9 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/team/team",
+    "pages/standings/standings",
+    "pages/bracket/bracket",
     "pages/seckill/seckill",
     "pages/catalog/catalog",
     "pages/newGoods/newGoods",
